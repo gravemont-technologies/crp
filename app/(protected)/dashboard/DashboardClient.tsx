@@ -158,7 +158,7 @@ export function DashboardClient({
                                         </CardHeader>
                                         <CardContent className="text-center">
                                             <p className="text-muted-foreground">
-                                                Tomorrow's action will unlock at midnight. Keep the streak going!
+                                                Tomorrow&apos;s action will unlock at midnight. Keep the streak going!
                                             </p>
                                         </CardContent>
                                     </Card>

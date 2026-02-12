@@ -78,7 +78,7 @@ export function VaultList({ actions }: VaultListProps) {
                                 </span>
                                 <div className="flex items-center gap-2">
                                     <span className="text-xs text-muted-foreground">
-                                        {new Date(action.completed_at).toLocaleDateString()}
+                                        {action.completed_at ? new Date(action.completed_at).toLocaleDateString() : "—"}
                                     </span>
                                     {action.saved_to_vault && (
                                         <Badge variant="secondary" className="text-[10px] h-4 py-0">
@@ -122,7 +122,7 @@ export function VaultList({ actions }: VaultListProps) {
 
             {filteredActions.length === 0 && search && (
                 <div className="text-center py-10 text-muted-foreground">
-                    No results found for "{search}"
+                    No results found for &quot;{search}&quot;
                 </div>
             )}
         </div>

@@ -2,12 +2,15 @@ import { NextRequest, NextResponse } from "next/server"
 import Stripe from "stripe"
 import { createServerSupabaseClient } from "@/lib/supabase-server"
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-    apiVersion: "2026-01-28.clover",
-})
-
 export async function POST(request: NextRequest) {
     try {
+        const stripeSecret = process.env.STRIPE_SECRET_KEY
+        if (!stripeSecret) {
+            console.error("Missing STRIPE_SECRET_KEY env var")
+            return NextResponse.json({ error: "Stripe not configured" }, { status: 500 })
+        }
+        const stripe = new Stripe(stripeSecret, { apiVersion: "2026-01-28.clover" })
+
         const supabase = await createServerSupabaseClient()
 
         const {

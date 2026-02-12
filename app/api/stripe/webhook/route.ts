@@ -2,17 +2,20 @@ import { NextRequest, NextResponse } from "next/server"
 import Stripe from "stripe"
 import { createClient } from "@supabase/supabase-js"
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-    apiVersion: "2026-01-28.clover",
-})
-
-const supabaseAdmin = createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
-
 export async function POST(request: NextRequest) {
     const body = await request.text()
+    const stripeSecret = process.env.STRIPE_SECRET_KEY
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET
+
+    if (!stripeSecret || !supabaseUrl || !supabaseKey || !webhookSecret) {
+        console.error("Missing Stripe or Supabase configuration for webhook")
+        return NextResponse.json({ error: "Server not configured" }, { status: 500 })
+    }
+
+    const stripe = new Stripe(stripeSecret, { apiVersion: "2026-01-28.clover" })
+    const supabaseAdmin = createClient(supabaseUrl, supabaseKey)
     const signature = request.headers.get("stripe-signature")
 
     if (!signature) {
