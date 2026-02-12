@@ -27,7 +27,7 @@ export function UpgradeCTAModal({ open, onClose }: UpgradeCTAModalProps) {
                         Unlock Unlimited Actions
                     </DialogTitle>
                     <DialogDescription className="pt-4">
-                        You've completed your daily action! Upgrade to Premium to unlock:
+                        You&apos;ve completed your daily action! Upgrade to Premium to unlock:
                         <ul className="list-disc list-inside mt-3 space-y-2">
                             <li>Unlimited daily actions</li>
                             <li>Advanced research snippets</li>

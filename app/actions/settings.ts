@@ -19,7 +19,7 @@ export async function updateProfile(data: {
         throw new Error("Unauthorized")
     }
 
-    const updateData: Record<string, any> = {
+    const updateData: Record<string, unknown> = {
         updated_at: new Date().toISOString(),
     }
 

@@ -200,7 +200,7 @@ export function UploadClient() {
                                 </div>
                                 <div className="flex gap-3">
                                     <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
-                                    <p>Avoid generic productivity "hacks" without scientific backing.</p>
+                                    <p>Avoid generic productivity &quot;hacks&quot; without scientific backing.</p>
                                 </div>
                             </CardContent>
                         </Card>
